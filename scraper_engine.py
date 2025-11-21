@@ -27,15 +27,15 @@ class ScraperEngine:
         
         # Default configuration
         self.config = {
-            'min_subs': 100,
-            'max_subs': 5000000,
+            'min_subs': 0,       # Relaxed from 100
+            'max_subs': 10000000, # Relaxed from 5M
             'min_views': 0,
             'max_results_per_niche': 50,
             'auto_stop_leads': 0,
             'auto_stop_hours': 0,
             'skip_duplicates': True,
             'strictness': 'low',
-            'num_producer_threads': 3,   # Search threads
+            'num_producer_threads': 4,   # Increased
             'num_consumer_threads': 20   # Processing threads
         }
         
@@ -45,7 +45,10 @@ class ScraperEngine:
             "for beginners", "advanced", "blueprint", "roadmap",
             # Client Intent Modifiers
             "hiring editor", "looking for video editor", "business email", 
-            "contact me", "work with me", "hiring thumbnail designer"
+            "contact me", "work with me", "hiring thumbnail designer",
+            "looking for editor", "hiring video editor", "editor wanted",
+            "send your portfolio", "dm for work", "email in bio",
+            "business inquiries", "collaboration", "sponsor"
         ]
         
         self.niches = [
@@ -240,9 +243,24 @@ class ScraperEngine:
         if not text:
             return []
         
+        # Replace common obfuscations
+        text = text.replace(' [at] ', '@').replace(' (at) ', '@').replace('[at]', '@').replace('(at)', '@')
+        text = text.replace(' [dot] ', '.').replace(' (dot) ', '.').replace('[dot]', '.').replace('(dot)', '.')
+        
+        # Standard regex
         pattern = r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
         emails = re.findall(pattern, text)
-        filtered = [e for e in emails if not any(bad in e.lower() for bad in ['example.com', 'test.com'])]
+        
+        # Filter out common false positives
+        bad_domains = ['example.com', 'test.com', 'domain.com', 'email.com']
+        filtered = []
+        for e in emails:
+            e_lower = e.lower()
+            if not any(bad in e_lower for bad in bad_domains):
+                # Basic validity check
+                if len(e) > 5 and '.' in e.split('@')[1]:
+                    filtered.append(e)
+                    
         return list(set(filtered))
     
     def extract_socials(self, text):
