@@ -1,0 +1,5 @@
+yt-dlp
+pandas
+flask
+flask-socketio
+flask-cors

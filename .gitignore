@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+*.db
+*.log
+tmp*
+*.csv
+.DS_Store
+scraper_config.json

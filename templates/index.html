@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Finder Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Client Finder Dashboard</h1>
+            <div class="header-controls">
+                <button id="settingsBtn" class="btn-icon" title="Settings">⚙️</button>
+                <button id="analyticsBtn" class="btn-icon" title="Analytics">📊</button>
+                <button id="exportBtn" class="btn-icon" title="Export">🔽</button>
+                <div class="status-badge" id="statusBadge">Stopped</div>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <button id="startBtn" class="btn btn-primary">Start Scraper</button>
+            <button id="stopBtn" class="btn btn-danger" disabled>Stop Scraper</button>
+            <div class="thread-control">
+                <label>Threads:</label>
+                <input type="number" id="threadCount" min="1" max="20" value="10">
+            </div>
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Search leads...">
+            </div>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalLeads">0</div>
+                <div class="stat-label">Session Leads</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="videosChecked">0</div>
+                <div class="stat-label">Videos Checked</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="duplicatesSkipped">0</div>
+                <div class="stat-label">Duplicates Skipped</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalInDB">0</div>
+                <div class="stat-label">Total in DB</div>
+            </div>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="table-container">
+            <h2>Recent Leads (150+ Niches Active)</h2>
+            <table id="leadsTable">
+                <thead>
+                    <tr>
+                        <th>Niche</th>
+                        <th>Channel</th>
+                        <th>Email</th>
+                        <th>Subscribers</th>
+                        <th>Socials</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="leadsBody">
+                    <tr>
+                        <td colspan="6" class="empty-state">No leads yet. Click Start to scrape 150+ niches!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>Filtering</h3>
+                    <div class="form-group">
+                        <label>Min Subscribers:</label>
+                        <input type="number" id="minSubs" value="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Max Subscribers:</label>
+                        <input type="number" id="maxSubs" value="5000000">
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="skipDuplicates" checked> Skip Duplicate Emails</label>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Auto-Stop</h3>
+                    <div class="form-group">
+                        <label>Stop after leads (0 = disabled):</label>
+                        <input type="number" id="autoStopLeads" value="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Stop after hours (0 = disabled):</label>
+                        <input type="number" id="autoStopHours" value="0" min="0" step="0.5">
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Active Niches (150+)</h3>
+                    <p style="color: var(--text-dim); font-size: 0.9rem;">All 150+ niches are active by default.
+                        Configure via Settings API if needed.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div id="analyticsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 Analytics</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Leads per Niche</h3>
+                        <canvas id="nicheChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Timeline (Last 7 Days)</h3>
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

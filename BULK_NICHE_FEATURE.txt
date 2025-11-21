@@ -1,0 +1,23 @@
+✅ **Bulk Niche Import Feature Added!**
+
+You can now:
+1. **Bulk Import** - Paste a large list of niches (comma or line separated) in the settings
+2. **Quick Add Micro-Niches** - Click buttons to instantly add 16 pre-defined profitable niches
+3. **Single Niche Add** - Still works as before
+
+**How to Use:**
+1. Open Settings (⚙️ icon)
+2. Scroll to the Niches section
+3. Either:
+   - Type in "Bulk Import" textarea (e.g., "ai tools, crypto, fitness\nreal estate\nmarketing")
+   - Click any micro-niche button to add it instantly
+   - Use single niche input for one at a time
+
+**Pre-Defined Micro-Niches:**
+- AI Automation, Notion Templates, Faceless YouTube
+- Shopify Drops, TikTok Growth, Email Marketing
+- Affiliate Marketing, Passive Income, Stock Trading
+- Crypto Investing, NFT Tutorials, SaaS Tutorials
+- Productivity, Mindset, Health Optimization, Dating Advice
+
+The files had some corruption from the edits - let me restart the server with the fixed version.
