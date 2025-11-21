@@ -243,24 +243,16 @@ class ScraperEngine:
         if not text:
             return []
         
-        # Replace common obfuscations
+        # Replace common obfuscations BEFORE regex
         text = text.replace(' [at] ', '@').replace(' (at) ', '@').replace('[at]', '@').replace('(at)', '@')
         text = text.replace(' [dot] ', '.').replace(' (dot) ', '.').replace('[dot]', '.').replace('(dot)', '.')
         
-        # Standard regex
+        # Standard email regex
         pattern = r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
         emails = re.findall(pattern, text)
         
-        # Filter out common false positives
-        bad_domains = ['example.com', 'test.com', 'domain.com', 'email.com']
-        filtered = []
-        for e in emails:
-            e_lower = e.lower()
-            if not any(bad in e_lower for bad in bad_domains):
-                # Basic validity check
-                if len(e) > 5 and '.' in e.split('@')[1]:
-                    filtered.append(e)
-                    
+        # Only filter obvious fake domains
+        filtered = [e for e in emails if not any(bad in e.lower() for bad in ['example.com', 'test.com'])]
         return list(set(filtered))
     
     def extract_socials(self, text):
